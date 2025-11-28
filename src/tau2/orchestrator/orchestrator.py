@@ -505,7 +505,15 @@ class Orchestrator:
                 raise ValueError("Agent or User should send tool call to environment")
             tool_msgs = []
             for tool_call in self.message.tool_calls:
-                tool_msg = self.environment.get_response(tool_call)
+                # Check if agent can handle this tool internally (e.g., reflection tools)
+                tool_msg = None
+                if self.from_role == Role.AGENT and hasattr(self.agent, 'execute_internal_tool'):
+                    tool_msg = self.agent.execute_internal_tool(tool_call)
+                
+                # If not handled by agent, send to environment
+                if tool_msg is None:
+                    tool_msg = self.environment.get_response(tool_call)
+                
                 if tool_msg.error:
                     self.num_errors += 1
                 tool_msgs.append(tool_msg)

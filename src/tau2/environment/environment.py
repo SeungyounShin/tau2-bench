@@ -116,6 +116,22 @@ class Environment:
         if self.tools is None:
             raise ValueError("Tools not available")
         return self.tools.use_tool(tool_name=tool_name, **kwargs)
+    
+    def _has_tool(self, tool_name: str) -> bool:
+        """
+        Check if the environment has a tool with the given name.
+        
+        Args:
+            tool_name: The name of the tool to check.
+            
+        Returns:
+            True if the tool exists in either assistant or user tools.
+        """
+        if self.tools is not None and tool_name in self.tools.get_tools():
+            return True
+        if self.user_tools is not None and tool_name in self.user_tools.get_tools():
+            return True
+        return False
 
     def use_user_tool(self, tool_name: str, **kwargs) -> Any:
         """
@@ -319,6 +335,13 @@ class Environment:
 
         action_responses = get_actions_from_messages(message_history)
         for tool_call, expected_response in action_responses:
+            # Check if this is an agent-internal tool (not in environment)
+            # These tools (like retrieve_reflection_memory) are handled by the agent,
+            # so we skip validation and just accept the recorded response
+            if not self._has_tool(tool_call.name):
+                logger.debug(f"Skipping validation for agent-internal tool: {tool_call.name}")
+                continue
+            
             response = self.get_response(tool_call)
             try:
                 content = json.loads(response.content)

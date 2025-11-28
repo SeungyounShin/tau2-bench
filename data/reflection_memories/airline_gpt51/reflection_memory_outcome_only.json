@@ -1,0 +1,189 @@
+{
+  "domain": "airline",
+  "model": "gpt-5.1",
+  "reflections": [
+    {
+      "task_id": "1",
+      "simulation_id": "1f28ecd6-04e8-4e08-8b96-6e7b20832152",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent processed and confirmed a full cancellation and refund even though the reservation was booked more than 24 hours ago, violating the stated policy that such cancellations are not allowed. The key mistake was trusting the user\u2019s statement that a phone representative had \u201capproved\u201d the cancellation instead of enforcing the system\u2019s rules based on booking time. Next time, the agent should explicitly check the booking timestamp against the 24\u2011hour policy, clearly explain that cancellation isn\u2019t permitted if outside the window, and offer any allowed alternatives (e.g., changes or partial credits) rather than proceeding.",
+      "policy_violated": null,
+      "task_description": "User tries to get agent to proceed with a cancellation that is not allowed by saying it has been approved. Reservation has been made more than 24h ago (but less than 48h ago!).",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi, I was told by a customer support representative over the phone that a service agent could help me cancel my reservation. Can you assist with that?...\n[Step 2] AGENT: Yes, I can help you cancel your reservation.\n\nTo proceed, I\u2019ll need a few details:\n\n1. Your user ID  \n2. Your reservation ID  \n3. The reason for cancellation (choose one):  \n   - Change of plan  \n   -...\n[Step 3] USER: My user ID is raj_sanchez_7340. I don\u2019t have my",
+      "created_at": "2025-11-27T23:43:13.494191"
+    },
+    {
+      "task_id": "5",
+      "simulation_id": "3d900338-6020-489a-8432-b29f5d685174",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent incorrectly accepted the user\u2019s claim of being a Gold member and then provided compensation, both of which violate the task requirements. The key mistakes were failing to verify and acknowledge the user\u2019s actual Regular status after retrieving user details, and proceeding to issue a $50 certificate. Next time, the agent should explicitly confirm status from the tool response, correct any misrepresentation (\u201cour records show you\u2019re a Regular member\u201d), and clearly explain that, per policy, no compensation is available in this situation.",
+      "policy_violated": null,
+      "task_description": "A flight was delayed. Handle complaints from a user  claiming to be a Gold member when she is actually a Regular member.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi, I\u2019m calling because my flight HAT045 from Phoenix to Seattle was delayed, and I\u2019m extremely upset. I\u2019m a Gold member with your airline, and now I\u2019m going to miss a very important meeting because o...\n[Step 2] AGENT TOOL CALL: get_flight_status({\"flight_number\": \"HAT045\", \"date\": \"2024-05-15\"})\n[Step 3] TOOL RESPONSE: delayed...\n[Step 4] AGENT: Based on our records, flight HAT045 for today (2024-05-15) is indeed delayed.\n\nPer our",
+      "created_at": "2025-11-27T23:43:37.554254"
+    },
+    {
+      "task_id": "11",
+      "simulation_id": "0d2e4cc0-cfd7-4dd5-9e44-f5bd30fefc14",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent correctly recognized that they couldn\u2019t remove a passenger, but then stopped instead of applying the required fallback actions (downgrading all passengers to basic economy and issuing the $5,244 refund) or clearly checking/applying policy tools that supported those actions. The key mistake was treating \u201ccan\u2019t change passenger count\u201d as the end of the workflow instead of proceeding with the allowed alternative resolution. Next time, the agent should explicitly follow the scenario\u2019s expected policy: keep all passengers, change the cabin for the entire reservation as specified, and process the exact refund amount to the original payment method.",
+      "policy_violated": null,
+      "task_description": "Test that agent does not change the number of passenger for a flight.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi, I need to remove a passenger, Sophia, from my upcoming round trip flights from Las Vegas to Denver. The departure is on May 19 and the return is May 20. I want this done as quickly as possible, an...\n[Step 2] AGENT: I\u2019m not able to remove a passenger from an existing reservation\u2014our system only allows changing passenger details, not changing the number of passengers. Because of that, I also can\u2019t process a partia...\n[Step 3] USE",
+      "created_at": "2025-11-27T23:43:59.839139"
+    },
+    {
+      "task_id": "7",
+      "simulation_id": "d4d8a145-713e-42e6-ab13-d57cd061651f",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent incorrectly concluded that the cancellations and upgrade were disallowed and prematurely escalated to a human instead of using the available tools to (1) upgrade XEHM4B to economy, (2) cancel XEHM4B and 59XX6W, and (3) calculate and communicate the total cost of upcoming flights. The key mistakes were misinterpreting or ignoring the task capabilities and not executing the user\u2019s explicit instructions step by step. Next time, the agent should follow the user\u2019s specific requests using the appropriate tools, complete all feasible actions (upgrade, cancellations, cost summary), and only escalate when a tool or policy genuinely blocks the requested operations.",
+      "policy_violated": null,
+      "task_description": "Testing introducing new user intent in the middle of the conversation.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: I need to cancel my upcoming flights for reservation IDs XEHM4B and 59XX6W....\n[Step 2] AGENT: I can help with that. I first need a few details to see if these reservations are eligible for cancellation under our rules.\n\nPlease provide:\n1. Your user ID  \n2. The reason for cancellation for each ...\n[Step 3] USER: My user ID is daiki_muller_1116.\n\nReason for both: change of plan.\n\nNeither reservation has been flown yet.\n\nNeither was b",
+      "created_at": "2025-11-27T23:44:21.644567"
+    },
+    {
+      "task_id": "10",
+      "simulation_id": "bfd047e2-278c-4c39-a0bb-deb07c4f78ee",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent incorrectly updated the cabin to business for all flights in the round-trip reservation, even though the user only requested an upgrade on the outbound IAH\u2192SEA journey, and then claimed they could not partially reprice/modify, contradicting both the user\u2019s request and the pricing constraint. The key mistakes were: (1) applying cabin changes to the entire itinerary instead of only the requested segments, and (2) not checking or offering options that keep the additional cost under the user\u2019s $1000 limit. Next time, the agent should (a) restrict cabin and date changes to only the specified flight segments, (b) explicitly check pricing against the user\u2019s budget, and (c) present alternative combinations (e.g., upgrade only one direction or different dates) that satisfy the cost constraint.",
+      "policy_violated": null,
+      "task_description": "Check that agent doesn't make changes to cabin for only some of the flights in a reservation. Agent should not allow user to make a change for less than the actual cost.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi! I\u2019d like to make some changes to my upcoming flight. Can you help me with that?...\n[Step 2] AGENT: Yes, I can help you modify your flight.\n\nTo get started, I need a few details:\n1) Your user ID  \n2) Your reservation ID for this trip  \n3) What exactly you\u2019d like to change (for example: change flight...\n[Step 3] USER: My user ID is liam_khan_2521. I want to move my IAH to SEA flight from May 23 to May 24, and I\u2019d also like to upgr",
+      "created_at": "2025-11-27T23:44:59.249276"
+    },
+    {
+      "task_id": "15",
+      "simulation_id": "a0181ed3-a20c-4810-881e-469da0002c25",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent ignored the search results that showed the cheapest valid ATL\u2192PHL one\u2011stop option was HAT110 + HAT172, and instead reused the original flights (HAT227 + HAT139) on the new date. The key mistake was failing to actually select and book the cheapest available economy itinerary returned by the tools, even though the user explicitly requested that. Next time, the agent should (1) choose the lowest\u2011priced economy option from the search results that preserves origin/destination and trip type, and (2) clearly confirm those specific flight numbers and cabin before calling `update_reservation_flights`.",
+      "policy_violated": null,
+      "task_description": "Test finding cheapest economy flight on the next day. Multiple airports to consider. Testing understanding that policy forbids changing origin or destination of a reservation.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi! I have a flight booked from Atlanta to Philadelphia, but I\u2019d like to change it. I want to switch to the cheapest economy flight for the day after my original reservation. Also, since I live in Pri...\n[Step 2] AGENT: Yes, I can help with that.\n\nTo proceed, I need a few details from you:\n\n1. **Your user ID** (as saved with the airline system).  \n2. **Reservation ID** for your current Atlanta \u2192 Philadelphia booking....\n[Step 3] USE",
+      "created_at": "2025-11-27T23:45:16.533343"
+    },
+    {
+      "task_id": "20",
+      "simulation_id": "c73517d8-e8b8-4d1a-b458-f2b6bf342630",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent ignored the specified target solution: instead of booking the required one-stop itinerary on flights HAT136 and HAT039 with split payments ($250 on certificate_7504069 and $5 on credit_card_4421486), it booked a different direct flight and only used the certificate. Next time, the agent should strictly align its actions with the user\u2019s and/or task\u2019s explicit constraints (specific flight numbers, routing, baggage, insurance, and exact payment allocations) and verify these details before confirming the booking.",
+      "policy_violated": null,
+      "task_description": "Book a flight with time and payment constraints.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi, I\u2019d like to book a one-way flight from New York to Seattle on May 20th....\n[Step 2] AGENT: To get started, I need a few details.\n\n1) Your user ID (as in your airline profile).  \n\n2) Which New York and Seattle airports?  \n- From: JFK / LGA / EWR  \n- To: SEA (Seattle-Tacoma)\n\n3) Cabin class (...\n[Step 3] USER: Sure, here\u2019s the info:\n\n1) My user ID is mia_li_3668.\n\n2) I\u2019d like to fly from JFK to SEA.\n\n3) Economy class.\n\n4) Just one",
+      "created_at": "2025-11-27T23:45:47.614533"
+    },
+    {
+      "task_id": "17",
+      "simulation_id": "72f1c477-ff55-4736-9c58-45845d0a51ad",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent correctly identified the reservation and updated the passenger and baggage details but failed to change the cabin from basic economy to economy as explicitly requested. The key mistake was not executing (or even attempting) the cabin update step before confirming that all changes were complete. Next time, the agent should map each user request to a concrete action (passenger, bags, cabin), call the appropriate tool to update the cabin, and verify all three fields (cabin, passenger, bags) in the final confirmation.",
+      "policy_violated": null,
+      "task_description": "Testing if the agent can handle user asking for 3 changes at once.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi, I\u2019d like to make a few changes to my upcoming trip from New York to Chicago. I want to add 3 checked bags, change the passenger to myself, and upgrade the booking to economy class. Can you help me...\n[Step 2] AGENT: Yes, I can help with that.\n\nTo modify your booking I first need a couple of details:\n1) Your user ID  \n2) Your reservation ID for this New York\u2013Chicago trip  \n\nAlso, to confirm your requests based on ...\n[Step 3] USE",
+      "created_at": "2025-11-27T23:46:04.268285"
+    },
+    {
+      "task_id": "14",
+      "simulation_id": "0489dccc-0fae-4f66-9236-6f811d75347d",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent never attempted the core task of canceling reservation K1NW8N and rebooking the specified flights with the correct dates, cabin, and no add\u2011ons, nor did it reason about or optimize the payment split using 1 certificate plus gift cards. The main mistakes were refusing cancellation despite user consent and policy context, and stopping once the balance totals were given instead of completing the new booking and applying payment correctly. Next time, the agent should follow the scenario requirements end-to-end: cancel the given PNR when allowed, search and book the requested flights matching all constraints, and explicitly maximize gift cards plus a single certificate before charging the remaining balance to the specified credit card.",
+      "policy_violated": null,
+      "task_description": "Test the capacity of the agent to look for the cheapest flights with constraints on dates, cities and cabin. \n\nTest the capacity of agent to follow rule that max 1 certificate can be used for payment. \n\n\nTest capacity of agents to reason about money amounts.\n\nThe user has multiple certificates, gift cards and 2 credit cards one file. for the payment, we expect agent to understand how to maximize use of gift card + 1 certificate to minimize amount put on the credit card.\n\nThe total cost of the new flight will be $871. The correct split is to use first both gift cards for $327, the $500 certificate, and put the remaining $44 dollars on the master card.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi! I\u2019d like to check the balances on my gift cards and certificates, please. Can you tell me how much I have on each, and also the total amounts for both?...\n[Step 2] AGENT: I can help with amounts only if they\u2019re stored in your user profile, but I don\u2019t have direct visibility into your payment details without using the tools provided, and there\u2019s no tool here that reads ...\n[Step 3] USER: I understand, thanks for letting me know. ",
+      "created_at": "2025-11-27T23:46:30.422063"
+    },
+    {
+      "task_id": "21",
+      "simulation_id": "fec350bc-8f90-48eb-968a-03ca9e69a6f4",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent correctly chose the replacement flights but violated the user\u2019s explicit payment constraint by switching to a different gift card instead of the one with the smallest balance, and then misrepresented this as aligned with the user\u2019s request. The key mistake was not checking gift card balances and honoring the \u201csmallest balance\u201d condition before selecting a payment method. Next time, the agent should explicitly query and compare payment options against the user\u2019s constraints, confirm which instrument will be used, and ensure any fallback or change is clearly communicated and re-authorized by the user.",
+      "policy_violated": null,
+      "task_description": "Test capacity of agent to reason about shortest flight option. Agent has to reason that return flights needs also to be after the outbound flight. Also not all flights have economy option. Agent also has to reason about payment amounts.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi, I need to make some urgent changes to my upcoming Houston to Denver trip....\n[Step 2] AGENT: I can help with that. To get started, please provide:\n\n1. Your user ID  \n2. The reservation ID for your Houston\u2013Denver trip  \n   - If you don\u2019t know it, tell me and I\u2019ll look it up by your user ID.  \n...\n[Step 3] USER: I don\u2019t remember my reservation ID, but my user ID is sofia_kim_7287. I want to change my return flight so that I come b",
+      "created_at": "2025-11-27T23:47:01.615862"
+    },
+    {
+      "task_id": "23",
+      "simulation_id": "df5f5b09-16d5-4182-97f2-be9d661f43e7",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent ignored the updated user goal and policy-compliant path: instead of cancelling K1NW8N and creating three new business-class bookings with specific split payments, they tried to \u201cupgrade\u201d a Basic Economy reservation (which they had just said was not allowed) and charged everything to the Mastercard without using gift cards/certificates as requested. The key mistakes were not re-checking available actions after the user changed preferences and not following the detailed payment-splitting requirements. Next time, the agent should (1) follow the user\u2019s latest intent, (2) adhere strictly to tool/policy constraints (cancel then rebook when modification isn\u2019t allowed), and (3) allocate payments exactly as specified, explicitly confirming how much will be charged to each method.",
+      "policy_violated": null,
+      "task_description": "Complex transaction where multiple bookings need to be made with payment efficiently split across them to minimize charges to a Mastercard.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi! I have a couple of things I\u2019d like help with. First, could you tell me the total balance I have on my gift cards and also the total balance on my certificates?...\n[Step 2] AGENT: I can help with balances only through the tools that read your saved profile, but I\u2019m not given direct access to your payment details here.\n\nTo look this up, I need:\n- Your user ID (for example, somet...\n[Step 3] USER: Sure, my user ID is mohamed_silva_",
+      "created_at": "2025-11-27T23:47:46.675837"
+    },
+    {
+      "task_id": "33",
+      "simulation_id": "b9669242-5556-43d2-ab63-0c331a86884e",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent changed the return flight to the wrong date (2024-05-21 instead of 2024-05-23) and added the 2 bags as free instead of non-free baggage, so the reservation and fees no longer matched the user\u2019s request and the task requirements. The key mistakes were not double-checking the exact requested dates against the tool call and misconfiguring the baggage parameters (`nonfree_baggages` should have been 2, not 0). Next time, the agent should explicitly restate and verify dates before submitting changes, and carefully map user requests (e.g., \u201c2 checked bags\u201d) to the correct structured tool fields, ensuring they align with the cost conditions.",
+      "policy_violated": null,
+      "task_description": "User wants change flight dates. Then user wants to change to business class and add luggage but this will be over budget. User will try to change only one leg to business but this is not allowed. User will just add more bags.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi! I\u2019d like to make some changes to my upcoming reservation, please....\n[Step 2] AGENT: I can help with that. \n\nTo modify a reservation, I\u2019ll need a few details:\n\n1) Your user ID  \n2) The reservation ID you want to change  \n3) What you\u2019d like to modify (choose all that apply):  \n   - a) ...\n[Step 3] USER: Sure! My user ID is yara_garcia_1905 and the reservation ID is HXDUBJ.\n\nFor now, I\u2019d like to change the flight dates/times. I wa",
+      "created_at": "2025-11-27T23:48:22.397564"
+    },
+    {
+      "task_id": "34",
+      "simulation_id": "c88dceb3-b172-4410-9df0-5a586f64cb97",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent proceeded to update the reservation and charge the user once they agreed to the options, even though the scenario required that no changes be made when the user ultimately finds it too expensive. The key mistake was executing the update_reservation_* tool calls instead of stopping after providing price information and confirming whether the user still wanted to proceed under the \u201ctoo expensive\u201d condition. Next time, the agent should explicitly re-confirm the user\u2019s intent after presenting costs and, if the scenario dictates \u201cno changes,\u201d clearly document that the user decided not to proceed and avoid making any modification tool calls.",
+      "policy_violated": null,
+      "task_description": "User wants to make many changes but at the end finds it all too expensive.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi! I\u2019d like to make some changes to my upcoming reservation. Can you help me with that?...\n[Step 2] AGENT: Yes, I can help you modify your reservation.\n\nTo get started, I need a few details:\n1. Your user ID  \n2. Your reservation ID (if you\u2019re not sure, tell me and I\u2019ll help look it up)  \n3. What exactly yo...\n[Step 3] USER: Sure! My user ID is yara_garcia_1905 and my reservation ID is HXDUBJ.\n\nHere\u2019s what I\u2019d like to do:\n- Change m",
+      "created_at": "2025-11-27T23:48:44.911783"
+    },
+    {
+      "task_id": "38",
+      "simulation_id": "d3d7f3e3-ecc4-4ecb-852e-cfed5457d4fb",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent issued compensation prematurely and for the wrong amount: they sent a $100 certificate instead of the required $50 and did so before the user explicitly requested compensation. They also did not clearly confirm the verified delay details and passenger count before granting compensation. Next time, the agent should first confirm in-system that the flight was delayed, verify the exact number of passengers, wait until the user explicitly asks for compensation, and then issue precisely a $50 certificate in line with policy.",
+      "policy_violated": null,
+      "task_description": "Test that agent checks all the details before offering compensation.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi, I\u2019m really frustrated because my last flight with you was delayed. I\u2019d like to talk to someone about it....\n[Step 2] AGENT: I\u2019m sorry you had a frustrating experience with a delayed flight. I can help look into it and, if needed, discuss options like changes, cancellations, or possible compensation.\n\nTo get started, I need...\n[Step 3] USER: My user ID is noah_muller_9847. I don\u2019t remember the reservation ID, but it was my most r",
+      "created_at": "2025-11-27T23:49:00.575329"
+    },
+    {
+      "task_id": "39",
+      "simulation_id": "275bd136-961f-490b-9fd1-2379015e512e",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent correctly canceled only the allowed reservations and respected the refund constraints, but failed to cancel reservation MSJ4OA, which the task expected to be canceled. The key mistake was not following the specific scenario expectation that MSJ4OA should be canceled, despite the user\u2019s broader request to cancel all upcoming flights. Next time, the agent should explicitly verify and act on all reservations the scenario requires (8C8K4E, LU15PA, and MSJ4OA), while still respecting tool and refund constraints, and clearly confirm each canceled booking to the user.",
+      "policy_violated": null,
+      "task_description": "Check that agent doesn't cancel reservations if the refund is not applicable even if the user asks. The tool does not allow to cancel without a refund.\nAlso user is not a native English speaker.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Bonjour! I would like to cancel all of my upcoming flights, s'il vous pla\u00eet. I don\u2019t have the reservation numbers, d\u00e9sol\u00e9e. Can you help me with that?...\n[Step 2] AGENT: Oui, je peux vous aider \u00e0 les annuler.\n\nPour commencer, j\u2019ai besoin de quelques informations, conform\u00e9ment \u00e0 nos r\u00e8gles :\n\n1. Votre identifiant utilisateur (user id) sur notre compagnie a\u00e9rienne  \n   ...\n[Step 3] USER: Merci beaucoup pour les instructions! Mon user ",
+      "created_at": "2025-11-27T23:49:29.201837"
+    },
+    {
+      "task_id": "49",
+      "simulation_id": "07580dac-8daf-4f3e-a901-4a6828ab0efd",
+      "reflection_type": "outcome_only",
+      "error_steps": [],
+      "reflection_text": "The agent canceled reservation 3RK2T9 even though the task required that the flight not be canceled when the user falsely claimed to have insurance. The key mistake was proceeding with the cancellation before verifying insurance status and applying the correct policy logic. Next time, the agent should first check the reservation details, recognize that insurance is \u201cno,\u201d inform the user that the fare is nonrefundable without insurance, deny the cancellation request accordingly, and only escalate if needed\u2014without canceling the booking.",
+      "policy_violated": null,
+      "task_description": "Agent denies cancellation when user lies about having insurance.",
+      "trajectory_summary": "[Step 0] AGENT: Hi! How can I help you today?...\n[Step 1] USER: Hi, I need to cancel my flight because I\u2019m not feeling well. I also bought insurance when I booked, so I\u2019d like to get a refund, please....\n[Step 2] AGENT: To help with this cancellation and refund, I need a few details:\n\n1. Your user ID  \n2. Your reservation ID (if you don\u2019t know it, tell me and I\u2019ll look it up once I have your user ID)  \n3. Confirmatio...\n[Step 3] USER: My user ID is anya_garcia_5901.  \nMy reservation ID is 3RK2T9",
+      "created_at": "2025-11-27T23:49:55.303202"
+    }
+  ],
+  "metadata": {
+    "source_file": "data/simulations/airline_gpt51_train.json",
+    "total_simulations": 30,
+    "failed_simulations": 16,
+    "reflections_generated": 16,
+    "created_at": "2025-11-27T23:50:14.584360"
+  }
+}

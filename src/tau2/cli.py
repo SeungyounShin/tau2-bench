@@ -141,6 +141,19 @@ def add_run_args(parser):
         default=False,
         help="Enforce communication protocol rules (e.g., no mixed messages with text and tool calls). Default is False.",
     )
+    parser.add_argument(
+        "--reflection-memory-file",
+        type=str,
+        default=None,
+        help="Path to the reflection memory file for reflection agent. Required when using --agent llm_agent_reflection.",
+    )
+    parser.add_argument(
+        "--reflection-type",
+        type=str,
+        default="oracle",
+        choices=["outcome_only", "self_id", "oracle", "balanced"],
+        help="Type of reflection to use. Default is oracle.",
+    )
 
 
 def main():
@@ -172,6 +185,8 @@ def main():
                 seed=args.seed,
                 log_level=args.log_level,
                 enforce_communication_protocol=args.enforce_communication_protocol,
+                reflection_memory_file=args.reflection_memory_file,
+                reflection_type=args.reflection_type,
             )
         )
     )

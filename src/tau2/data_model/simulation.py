@@ -167,6 +167,20 @@ class RunConfig(BaseModel):
             default=False,
         ),
     ]
+    reflection_memory_file: Annotated[
+        Optional[str],
+        Field(
+            description="Path to the reflection memory file for reflection agent",
+            default=None,
+        ),
+    ]
+    reflection_type: Annotated[
+        str,
+        Field(
+            description="Type of reflection to use (outcome_only, self_id, oracle)",
+            default="oracle",
+        ),
+    ]
 
     def validate(self) -> None:
         """

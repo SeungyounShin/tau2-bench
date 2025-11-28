@@ -8,6 +8,7 @@ from typing import Optional
 from loguru import logger
 
 from tau2.agent.llm_agent import LLMAgent, LLMGTAgent, LLMSoloAgent
+from tau2.agent.reflection_agent import LLMReflectionAgent
 from tau2.data_model.simulation import (
     AgentInfo,
     Info,
@@ -167,6 +168,8 @@ def run_domain(config: RunConfig) -> Results:
         seed=config.seed,
         log_level=config.log_level,
         enforce_communication_protocol=config.enforce_communication_protocol,
+        reflection_memory_file=config.reflection_memory_file,
+        reflection_type=config.reflection_type,
     )
     metrics = compute_metrics(simulation_results)
     ConsoleDisplay.display_agent_metrics(metrics)
@@ -193,6 +196,8 @@ def run_tasks(
     seed: Optional[int] = 300,
     log_level: Optional[str] = "INFO",
     enforce_communication_protocol: bool = False,
+    reflection_memory_file: Optional[str] = None,
+    reflection_type: str = "oracle",
 ) -> Results:
     """
     Runs tasks for a given domain.
@@ -368,6 +373,8 @@ def run_tasks(
                 evaluation_type=evaluation_type,
                 seed=seed,
                 enforce_communication_protocol=enforce_communication_protocol,
+                reflection_memory_file=reflection_memory_file,
+                reflection_type=reflection_type,
             )
             simulation.trial = trial
             if console_display:
@@ -415,6 +422,8 @@ def run_task(
     evaluation_type: EvaluationType = EvaluationType.ALL,
     seed: Optional[int] = None,
     enforce_communication_protocol: bool = False,
+    reflection_memory_file: Optional[str] = None,
+    reflection_type: str = "oracle",
 ) -> SimulationRun:
     """
     Runs tasks for a given domain.
@@ -451,14 +460,18 @@ def run_task(
     AgentConstructor = registry.get_agent_constructor(agent)
 
     solo_mode = False
-    if issubclass(AgentConstructor, LLMAgent):
+    if issubclass(AgentConstructor, LLMReflectionAgent):
+        if reflection_memory_file is None:
+            raise ValueError("reflection_memory_file is required for LLMReflectionAgent")
         agent = AgentConstructor(
             tools=environment.get_tools(),
             domain_policy=environment.get_policy(),
+            reflection_memory_file=reflection_memory_file,
+            reflection_type=reflection_type,
             llm=llm_agent,
             llm_args=llm_args_agent,
         )
-    elif issubclass(AgentConstructor, LLMGTAgent):
+    elif issubclass(AgentConstructor, LLMAgent):
         agent = AgentConstructor(
             tools=environment.get_tools(),
             domain_policy=environment.get_policy(),
