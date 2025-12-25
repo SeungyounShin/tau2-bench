@@ -182,18 +182,29 @@ class GenericToolKit(ToolKitBase):
     - Calculate
     """
 
+    # NOTE:
+    # We intentionally do NOT expose a `think` tool to the LLM.
+    # Some models/configs (e.g., SelectiveThink tool_config) expect the tool name to be exactly `thinking`.
+    # Keeping `think` around would let the model choose it instead, making runs/configs diverge.
+
     @is_tool(ToolType.THINK)
-    def think(self, thought: str) -> str:
+    def thinking(self, goal: str, status: str, next_step: str) -> str:
         """
-        Use the tool to think about something. It will not obtain new information or change the database, but just append the thought to the log. Use it when complex reasoning is needed.
+        Maintain a short private planning note.
+        Use it to clarify what you're trying to accomplish right now,
+        summarize your current take (including anything that still feels shaky),
+        and decide the single most useful next step.
+        This is for internal guidance only and MUST NOT be surfaced verbatim to the user.
 
         Args:
-            thought: A thought to think about.
+            goal: The immediate sub-goal you are working on for the user (e.g. "confirm factual support for claim", "collect background details").
+            status: Your current read of the situation in 1-2 sentences, including any part that may be incomplete, uncertain, or could be tightened. Treat this as a working draft, not something you'd present yet.
+            next_step: The single next action you will take to make the answer stronger (e.g. "call search with queries [...]", "cross-check timeline", "rewrite summary more clearly").
 
         Returns:
-            Empty string
+            A static acknowledgement message (no user-facing content).
         """
-        return ""
+        return "NOTE_ACCEPTED_PROCEED_WITH_NEXT_STEP"
 
     @is_tool(ToolType.GENERIC)
     def calculate(self, expression: str) -> str:

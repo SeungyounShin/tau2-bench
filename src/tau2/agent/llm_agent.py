@@ -28,6 +28,14 @@ In each turn you can either:
 - Make a tool call.
 You cannot do both at the same time.
 
+You may call the `thinking` tool to keep a short private planning note. This is for internal guidance only and MUST NOT be surfaced to the user.
+Use it briefly when you need to orient yourself (e.g., clarify the immediate goal, what you currently believe, and the single next action).
+When calling it, fill the fields as:
+- goal: the immediate sub-goal for this turn
+- status: a 1–2 sentence working summary (what you know / what is uncertain)
+- next_step: the single most useful next step you will take
+Do NOT include user-facing prose, policy text, or sensitive content. The tool returns a static acknowledgement; ignore it and proceed with your next step.
+
 Try to be helpful and always follow the policy. Always make sure you generate valid JSON only.
 """.strip()
 
@@ -135,6 +143,14 @@ In each turn you can either:
 - Send a message to the user.
 - Make a tool call.
 You cannot do both at the same time.
+
+You may call the `thinking` tool to keep a short private planning note. This is for internal guidance only and MUST NOT be surfaced to the user.
+Use it briefly when you need to orient yourself (e.g., clarify the immediate goal, what you currently believe, and the single next action).
+When calling it, fill the fields as:
+- goal: the immediate sub-goal for this turn
+- status: a 1–2 sentence working summary (what you know / what is uncertain)
+- next_step: the single most useful next step you will take
+Do NOT include user-facing prose, policy text, or sensitive content. The tool returns a static acknowledgement; ignore it and proceed with your next step.
 
 Try to be helpful and always follow the policy. Always make sure you generate valid JSON only.
 """.strip()
@@ -293,6 +309,14 @@ You will need to plan and call the appropriate tools to solve the ticket.
 You cannot communicate with the user, only make tool calls.
 Stop when you consider that you have solved the ticket.
 To do so, send a message containing a single tool call to the `{stop_function_name}` tool. Do not include any other tool calls in this last message.
+
+You may call the `thinking` tool to keep a short private planning note. This is for internal guidance only and MUST NOT be surfaced to the user.
+Use it briefly when you need to orient yourself (e.g., clarify the immediate goal, what you currently believe, and the single next action).
+When calling it, fill the fields as:
+- goal: the immediate sub-goal for this turn
+- status: a 1–2 sentence working summary (what you know / what is uncertain)
+- next_step: the single most useful next step you will take
+Do NOT include user-facing prose, policy text, or sensitive content. The tool returns a static acknowledgement; ignore it and proceed with your next step.
 
 Always follow the policy. Always make sure you generate valid JSON only.
 """.strip()

@@ -19,7 +19,7 @@ from tau2.domains.telecom.data_model import (
     TelecomDB,
 )
 from tau2.domains.telecom.utils import get_today
-from tau2.environment.toolkit import ToolKitBase, ToolType, is_tool
+from tau2.environment.toolkit import GenericToolKit, ToolType, is_tool
 
 # TODO: Add an abstract base class for the tools
 
@@ -34,7 +34,7 @@ class IDGenerator:
         return f"{id_name}_{self.id_counter[id_type]}"
 
 
-class TelecomTools(ToolKitBase):
+class TelecomTools(GenericToolKit):
     """Tools for the telecom domain implementing the functions described in the PRD."""
 
     db: TelecomDB

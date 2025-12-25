@@ -1,8 +1,8 @@
 from tau2.domains.mock.data_model import MockDB, Task, TaskStatus, User
-from tau2.environment.toolkit import ToolKitBase, ToolType, is_tool
+from tau2.environment.toolkit import GenericToolKit, ToolType, is_tool
 
 
-class MockTools(ToolKitBase):
+class MockTools(GenericToolKit):
     """Simple tools for the mock domain."""
 
     db: MockDB

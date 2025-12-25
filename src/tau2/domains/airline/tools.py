@@ -24,12 +24,12 @@ from tau2.domains.airline.data_model import (
     ReservationFlight,
     User,
 )
-from tau2.environment.toolkit import ToolKitBase, ToolType, is_tool
+from tau2.environment.toolkit import GenericToolKit, ToolType, is_tool
 
 # TODO: Add an abstract base class for the tools
 
 
-class AirlineTools(ToolKitBase):  # Tools
+class AirlineTools(GenericToolKit):  # Tools
     """All the tools for the airline domain."""
 
     db: FlightDB

@@ -15,10 +15,10 @@ from tau2.domains.retail.data_model import (
     Variant,
 )
 from tau2.domains.retail.utils import RETAIL_DB_PATH
-from tau2.environment.toolkit import ToolKitBase, ToolType, is_tool
+from tau2.environment.toolkit import GenericToolKit, ToolType, is_tool
 
 
-class RetailTools(ToolKitBase):  # Tools
+class RetailTools(GenericToolKit):  # Tools
     """All the tools for the retail domain."""
 
     db: RetailDB
