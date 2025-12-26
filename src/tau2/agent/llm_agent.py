@@ -59,6 +59,7 @@ class LLMAgent(LocalAgent[LLMAgentState]):
         domain_policy: str,
         llm: Optional[str] = None,
         llm_args: Optional[dict] = None,
+        agent_instruction_override: Optional[str] = None,
     ):
         """
         Initialize the LLMAgent.
@@ -66,11 +67,13 @@ class LLMAgent(LocalAgent[LLMAgentState]):
         super().__init__(tools=tools, domain_policy=domain_policy)
         self.llm = llm
         self.llm_args = deepcopy(llm_args) if llm_args is not None else {}
+        self._agent_instruction_override = agent_instruction_override
 
     @property
     def system_prompt(self) -> str:
+        agent_instruction = self._agent_instruction_override or AGENT_INSTRUCTION
         return SYSTEM_PROMPT.format(
-            domain_policy=self.domain_policy, agent_instruction=AGENT_INSTRUCTION
+            domain_policy=self.domain_policy, agent_instruction=agent_instruction
         )
 
     def get_init_state(
@@ -166,6 +169,7 @@ class LLMGTAgent(LocalAgent[LLMAgentState]):
         llm: Optional[str] = None,
         llm_args: Optional[dict] = None,
         provide_function_args: bool = True,
+        agent_instruction_override: Optional[str] = None,
     ):
         """
         Initialize the LLMAgent.
@@ -179,6 +183,7 @@ class LLMGTAgent(LocalAgent[LLMAgentState]):
         self.llm = llm
         self.llm_args = deepcopy(llm_args) if llm_args is not None else {}
         self.provide_function_args = provide_function_args
+        self._agent_instruction_override = agent_instruction_override
 
     @classmethod
     def check_valid_task(cls, task: Task) -> bool:
@@ -195,8 +200,9 @@ class LLMGTAgent(LocalAgent[LLMAgentState]):
 
     @property
     def system_prompt(self) -> str:
+        agent_instruction = self._agent_instruction_override or AGENT_GT_INSTRUCTION
         return SYSTEM_PROMPT_GT.format(
-            agent_instruction=AGENT_GT_INSTRUCTION,
+            agent_instruction=agent_instruction,
             domain_policy=self.domain_policy,
             resolution_steps=self.make_agent_instructions_from_actions(),
         )
@@ -327,6 +333,7 @@ class LLMSoloAgent(LocalAgent[LLMAgentState]):
         task: Task,
         llm: Optional[str] = None,
         llm_args: Optional[dict] = None,
+        agent_instruction_override: Optional[str] = None,
     ):
         """
         Initialize the LLMAgent.
@@ -338,6 +345,7 @@ class LLMSoloAgent(LocalAgent[LLMAgentState]):
         self.task = task
         self.llm = llm
         self.llm_args = llm_args if llm_args is not None else {}
+        self._agent_instruction_override = agent_instruction_override
         self.add_stop_tool()
         self.validate_tools()
 
@@ -386,7 +394,8 @@ class LLMSoloAgent(LocalAgent[LLMAgentState]):
 
     @property
     def system_prompt(self) -> str:
-        agent_instruction = AGENT_SOLO_INSTRUCTION.format(
+        base = self._agent_instruction_override or AGENT_SOLO_INSTRUCTION
+        agent_instruction = base.format(
             stop_function_name=self.STOP_FUNCTION_NAME,
             stop_token=self.STOP_TOKEN,
         )

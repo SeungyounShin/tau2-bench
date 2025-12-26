@@ -90,6 +90,13 @@ class RunConfig(BaseModel):
             default_factory=lambda: deepcopy(DEFAULT_LLM_ARGS_AGENT),
         ),
     ]
+    agent_instruction_file: Annotated[
+        Optional[str],
+        Field(
+            description="Optional path to a text file containing <instructions>...</instructions> (or plain text) to override the agent instruction block.",
+            default=None,
+        ),
+    ]
     user: Annotated[
         str,
         Field(

@@ -155,6 +155,7 @@ def run_domain(config: RunConfig) -> Results:
         user=config.user,
         llm_agent=config.llm_agent,
         llm_args_agent=config.llm_args_agent,
+        agent_instruction_file=config.agent_instruction_file,
         llm_user=config.llm_user,
         llm_args_user=config.llm_args_user,
         num_trials=num_trials,
@@ -181,6 +182,7 @@ def run_tasks(
     user: str,
     llm_agent: Optional[str] = None,
     llm_args_agent: Optional[dict] = None,
+    agent_instruction_file: Optional[str] = None,
     llm_user: Optional[str] = None,
     llm_args_user: Optional[dict] = None,
     num_trials: int = 1,
@@ -249,6 +251,7 @@ def run_tasks(
         user=user,
         llm_agent=llm_agent,
         llm_args_agent=llm_args_agent,
+        agent_instruction_file=agent_instruction_file,
         llm_user=llm_user,
         llm_args_user=llm_args_user,
         num_trials=num_trials,
@@ -361,6 +364,7 @@ def run_tasks(
                 user=user,
                 llm_agent=llm_agent,
                 llm_args_agent=llm_args_agent,
+                agent_instruction_file=agent_instruction_file,
                 llm_user=llm_user,
                 llm_args_user=llm_args_user,
                 max_steps=max_steps,
@@ -408,6 +412,7 @@ def run_task(
     user: str,
     llm_agent: Optional[str] = None,
     llm_args_agent: Optional[dict] = None,
+    agent_instruction_file: Optional[str] = None,
     llm_user: Optional[str] = None,
     llm_args_user: Optional[dict] = None,
     max_steps: int = 100,
@@ -450,6 +455,23 @@ def run_task(
     environment = environment_constructor()
     AgentConstructor = registry.get_agent_constructor(agent)
 
+    def _load_agent_instruction_override(path: Optional[str]) -> Optional[str]:
+        if not path:
+            return None
+        p = Path(path)
+        if not p.exists():
+            raise FileNotFoundError(f"--agent-instruction-file not found: {p}")
+        text = p.read_text(encoding="utf-8")
+        # If file contains full system prompt (<instructions>...</instructions><policy>...), extract instructions only.
+        import re
+
+        m = re.search(r"<instructions>\\s*(.*?)\\s*</instructions>", text, flags=re.DOTALL | re.IGNORECASE)
+        if m:
+            return m.group(1).strip()
+        return text.strip()
+
+    agent_instruction_override = _load_agent_instruction_override(agent_instruction_file)
+
     solo_mode = False
     if issubclass(AgentConstructor, LLMAgent):
         agent = AgentConstructor(
@@ -457,6 +479,7 @@ def run_task(
             domain_policy=environment.get_policy(),
             llm=llm_agent,
             llm_args=llm_args_agent,
+            agent_instruction_override=agent_instruction_override,
         )
     elif issubclass(AgentConstructor, LLMGTAgent):
         agent = AgentConstructor(
@@ -465,6 +488,7 @@ def run_task(
             llm=llm_agent,
             llm_args=llm_args_agent,
             task=task,
+            agent_instruction_override=agent_instruction_override,
         )
     elif issubclass(AgentConstructor, LLMSoloAgent):
         solo_mode = True
@@ -476,6 +500,7 @@ def run_task(
             llm=llm_agent,
             llm_args=llm_args_agent,
             task=task,
+            agent_instruction_override=agent_instruction_override,
         )
     elif issubclass(AgentConstructor, GymAgent):
         agent = AgentConstructor(
@@ -540,6 +565,7 @@ def get_info(
     user: str,
     llm_agent: Optional[str] = None,
     llm_args_agent: Optional[dict] = None,
+    agent_instruction_file: Optional[str] = None,
     llm_user: Optional[str] = None,
     llm_args_user: Optional[dict] = None,
     num_trials: int = 1,

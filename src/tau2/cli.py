@@ -56,6 +56,12 @@ def add_run_args(parser):
         help=f"The arguments to pass to the LLM for the agent. Default is '{{\"temperature\": {DEFAULT_LLM_TEMPERATURE_AGENT}}}'.",
     )
     parser.add_argument(
+        "--agent-instruction-file",
+        type=str,
+        default=None,
+        help="Optional path to a file containing <instructions>...</instructions> (or plain text) used to override the agent instruction block.",
+    )
+    parser.add_argument(
         "--user",
         type=str,
         choices=get_options().users,
@@ -161,6 +167,7 @@ def main():
                 agent=args.agent,
                 llm_agent=args.agent_llm,
                 llm_args_agent=args.agent_llm_args,
+                agent_instruction_file=args.agent_instruction_file,
                 user=args.user,
                 llm_user=args.user_llm,
                 llm_args_user=args.user_llm_args,
